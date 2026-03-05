@@ -21,3 +21,10 @@ brew install azcopy
 
 # Verify the installation
 azcopy --version
+
+# Replace <SOURCE_SAS_TOKEN> and <DEST_SAS_TOKEN> with your actual tokens
+azcopy copy '[https://astgqcdwebsite01.file.core.windows.net/astgqcdwebsitefs01/moj/](https://astgqcdwebsite01.file.core.windows.net/astgqcdwebsitefs01/moj/)<SOURCE_SAS_TOKEN>' \
+            '[https://astgqcswebsite01.file.core.windows.net/astgqcswebsite01/](https://astgqcswebsite01.file.core.windows.net/astgqcswebsite01/)<DEST_SAS_TOKEN>' \
+            --recursive=true \
+            --preserve-smb-permissions=true \
+            --preserve-smb-info=true
