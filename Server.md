@@ -1,30 +1,61 @@
-# 🚀 AzCopy Migration Guide (macOS)
-> **Category:** Cloud Infrastructure / Azure  
-> **Topic:** Server-Side Data Migration  
-> **Updated:** 2026-03-05
+# AzCopy Migration Guide (macOS)
+
+This guide outlines how to install **AzCopy** on macOS and perform a server-side copy between Azure Storage accounts. Server-side copies move data directly between Azure servers, ensuring high speeds without consuming your local bandwidth.
 
 ---
 
-### 📝 Overview
-This guide outlines how to install **azcopy** on macOS and perform a high-speed **server-side copy** between Azure Storage accounts. This method ensures data moves directly between Azure data centers without consuming your local bandwidth.
+## 1. Installation
 
+We use **Homebrew** to install AzCopy.
 
+1.  **Open Terminal.**
+2.  **Run the installation command:**
+    ```bash
+    brew install azcopy
+    ```
+3.  **Verify the installation:**
+    ```bash
+    azcopy --version
+    ```
 
 ---
 
-### 1. 🛠️ Installation
-We use Homebrew to manage the installation on macOS.
+## 2. Generate SAS Tokens
+
+To authorize the copy effectively without a full login, use **Shared Access Signature (SAS)** tokens for both the source and destination storage accounts.
+
+1.  Log in to the [Azure Portal](https://portal.azure.com).
+2.  Navigate to the **Source Storage Account** (e.g., `astgqcdwebsitefs01`).
+3.  In the left menu, select **Security + networking** > **Shared access signature**.
+4.  Configure the following settings:
+    * **Allowed services:** Check `File` (and `Blob` if needed; for file shares, `File` is critical).
+    * **Allowed resource types:** Check `Service`, `Container`, and `Object`.
+    * **Allowed permissions:** * **Source:** Check `Read`, `List`.
+        * **Destination:** Check `Write`, `Create`, `Read`, `List`.
+    * **Expiry:** Set a valid end time/date.
+5.  Click **Generate SAS and connection string**.
+6.  Copy the **SAS token** string (it starts with `?sv=...`).
+7.  **Repeat** these steps for the **Destination Storage Account**.
+
+---
+
+## 3. Run the Migration
+
+### Template Command
+Replace the `<Placeholders>` with your actual SAS tokens. 
 
 ```bash
-# Update Homebrew and install AzCopy
-brew install azcopy
-
-# Verify the installation
-azcopy --version
-
-# Replace <SOURCE_SAS_TOKEN> and <DEST_SAS_TOKEN> with your actual tokens
-azcopy copy '[https://astgqcdwebsite01.file.core.windows.net/astgqcdwebsitefs01/moj/](https://astgqcdwebsite01.file.core.windows.net/astgqcdwebsitefs01/moj/)<SOURCE_SAS_TOKEN>' \
-            '[https://astgqcswebsite01.file.core.windows.net/astgqcswebsite01/](https://astgqcswebsite01.file.core.windows.net/astgqcswebsite01/)<DEST_SAS_TOKEN>' \
+azcopy copy 'https://<SOURCE_ACCOUNT>.file.core.windows.net/<SHARE>/<PATH>/?<SOURCE_SAS_TOKEN>' \
+            'https://<DEST_ACCOUNT>.file.core.windows.net/<SHARE>/?<DEST_SAS_TOKEN>' \
             --recursive=true \
             --preserve-smb-permissions=true \
             --preserve-smb-info=true
+
+azcopy sync '[https://drupalsharedstg003.file.core.windows.net/drupal-common-fileshare/moj/?sv=2024-11-04&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2026-02-01T19:08:58Z&st=2026-02-01T10:53:58Z&spr=https&sig=TDteGMcbJ%2FSInSgTC0T9eY7cuYiyXT%2FZjXcZJnl2hvE%3D](https://drupalsharedstg003.file.core.windows.net/drupal-common-fileshare/moj/?sv=2024-11-04&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2026-02-01T19:08:58Z&st=2026-02-01T10:53:58Z&spr=https&sig=TDteGMcbJ%2FSInSgTC0T9eY7cuYiyXT%2FZjXcZJnl2hvE%3D)' \
+            '[https://astgqcdwebsite01.file.core.windows.net/astgqcdwebsitefs01/?sv=2024-11-04&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2026-02-01T19:31:32Z&st=2026-02-01T11:16:32Z&spr=https&sig=Cg4CUXdYGrxvNOAIRT8YbeGGYzafuvvXiJ%2Bfr2DungA%3D](https://astgqcdwebsite01.file.core.windows.net/astgqcdwebsitefs01/?sv=2024-11-04&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2026-02-01T19:31:32Z&st=2026-02-01T11:16:32Z&spr=https&sig=Cg4CUXdYGrxvNOAIRT8YbeGGYzafuvvXiJ%2Bfr2DungA%3D)' \
+            --recursive=true \
+            --preserve-smb-permissions=true \
+            --preserve-smb-info=true
+
+
+azcopy jobs show <JOB_ID> --with-status=Failed
