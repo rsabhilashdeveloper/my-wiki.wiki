@@ -16,9 +16,9 @@ sed -i 's/utf8mb4_0900_ai_ci/utf8_general_ci/g' DB.sql
 
 # 2. Downgrade the Character Set from 4-byte (utf8mb4) to 3-byte (utf8)
 sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' DB.sql
+```
 
-
-## 🛠️ Fix MySQL Collation Mismatch
+## 🛠️ Fix MySQL Collation Mismatch 2
 
 
 ---
