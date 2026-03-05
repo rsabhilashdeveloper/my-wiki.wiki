@@ -12,7 +12,9 @@ Use `sed` to perform a global search and replace within the backup file before a
 
 ```bash
 # 1. Replace the modern MySQL 8 collation with a legacy universal one
-sed -i 's/utf8mb4_0900_ai_ci/utf8_general_ci/g' backup.sql
+sed -i 's/utf8mb4_0900_ai_ci/utf8_general_ci/g' DB.sql
 
 # 2. Downgrade the Character Set from 4-byte (utf8mb4) to 3-byte (utf8)
-sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' backup.sql
+sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' DB.sql
+
+---
