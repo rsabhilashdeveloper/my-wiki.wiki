@@ -28,3 +28,12 @@ sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' DB.sql
 
 # GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'%';
 ```
+
+## 🛠️ Mysql Dumb
+
+---
+
+```bash
+# mysqldump -p3306 -h hostname -u dbuser -pPassword --ssl-ca=/app/DigiCertGlobalRootCA.crt.pem dbname > export.sql
+  Eg:: mysqldump -p3306 -h mysql-caa-prod.mysql.database.azure.com -u dbcaaadminprod -p4T#R1e#7VC#vuC0 --ssl-ca=/app/DigiCertGlobalRootCA.crt.pem caa_prod_qatar > /app/new_db.sql
+```
