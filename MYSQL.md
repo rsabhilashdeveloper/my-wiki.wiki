@@ -1,4 +1,4 @@
-## 🛠️ Fix MySQL Collation Mismatch
+# 🛠️ Fix MySQL Collation Mismatch
 
 
 ---
@@ -18,7 +18,7 @@ sed -i 's/utf8mb4_0900_ai_ci/utf8_general_ci/g' DB.sql
 sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' DB.sql
 ```
 
-## 🛠️ Create a new user and give permission to particular DB
+# 🛠️ Create a new user and give permission to particular DB
 
 
 ---
@@ -29,7 +29,7 @@ sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' DB.sql
 # GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'%';
 ```
 
-## 🛠️ Mysql Dumb
+# 🛠️ Mysql Dump database
 
 ---
 
