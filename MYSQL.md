@@ -1,7 +1,5 @@
-# 🛠️ Database: Fix MySQL Collation Mismatch
-> **Category:** MySQL / MariaDB  
-> **Topic:** Migration & Compatibility  
-> **Updated:** 2026-03-05
+## 🛠️ Fix MySQL Collation Mismatch
+
 
 ---
 
