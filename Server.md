@@ -62,4 +62,30 @@ azcopy jobs show <JOB_ID> --with-status=Failed
 
 ```
 
+# 🚀 Azure Web App Deployment Configuration
+
+This document outlines the command used to update the container image for the staging environment.
+
+## Deployment Details
+| Parameter | Value |
+| :--- | :--- |
+| **Environment** | Staging |
+| **Resource Group** | `rg-ase01-staging` |
+| **App Name** | `app-caa-stage-001` |
+| **Registry** | `crcaastage001.azurecr.io` |
+| **Image Tag** | `4388` |
+
+---
+
+## Execution Command
+
+Run the following command in the Azure CLI or your CI/CD pipeline (e.g., GitHub Actions or Azure DevOps) to trigger a pull of the new image:
+
+```bash
+az webapp config set \
+  --resource-group rg-ase01-staging \
+  --name app-caa-stage-001 \
+  --linux-fx-version "DOCKER|crcaastage001.azurecr.io/qcstaging:4388"
+
+
 ---
