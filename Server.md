@@ -1,4 +1,4 @@
-# AzCopy Migration Guide (macOS)
+🚀 # AzCopy Migration Guide (macOS)
 
 This guide outlines how to install **AzCopy** on macOS and perform a server-side copy between Azure Storage accounts. Server-side copies move data directly between Azure servers, ensuring high speeds without consuming your local bandwidth.
 
@@ -59,3 +59,7 @@ azcopy sync '[https://drupalsharedstg003.file.core.windows.net/drupal-common-fil
 
 
 azcopy jobs show <JOB_ID> --with-status=Failed
+
+```
+
+---
