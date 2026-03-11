@@ -65,6 +65,22 @@ azcopy jobs show <JOB_ID> --with-status=Failed
 # 🚀 Azure Web App Deployment Configuration
 
 This document outlines the command used to update the container image for the staging environment.
+This Azure CLI command is used to update the runtime stack or container image for an existing Azure App Service (Web App). Specifically, it tells Azure to pull a new Docker image from a private Azure Container Registry (ACR) and deploy it to your staging web app.
+
+Command Breakdown
+az webapp config set: The base command to update the configuration of a Web App.
+
+--resource-group rg-ase01-staging: Specifies the Resource Group where the app lives.
+
+--name app-caa-stage-001: The specific name of your Web App.
+
+--linux-fx-version: This is the "magic" flag. For Docker-based apps, it follows the format DOCKER|<registry-url>/<image>:<tag>.
+
+Registry: crcaastage001.azurecr.io
+
+Image: qcstaging
+
+Tag/Version: 4388 (likely a specific build number from a CI/CD pipeline).
 
 ## Deployment Details
 | Parameter | Value |
